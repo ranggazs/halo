@@ -1,222 +1,1257 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<title>Happy Sunday, Ryanti ☀️💌</title>
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--pk:#ff4d8d;--pk2:#ff8fb8;--soft:#fff0f6;--line:#ffc2d9;--text:#5b3a49;--muted:#8a6577}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;min-height:100vh;font-family:'Fredoka',system-ui,sans-serif;color:var(--text);background:linear-gradient(135deg,#fff5f9 0%,#ffe0ee 50%,#ffcfe3 100%);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.card{background:rgba(255,255,255,.92);border:2px solid #fff;box-shadow:0 18px 45px rgba(255,77,141,.18)}
-.box{background:#fff;border:2px solid var(--line)}
-.btn{background:linear-gradient(135deg,var(--pk2),var(--pk));color:#fff;font-weight:600;transition:.2s;box-shadow:0 8px 18px -6px rgba(255,77,141,.55)}
-.btn:hover:not(:disabled){transform:translateY(-2px)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.hand{font-family:'Caveat',cursive}
-.muted{color:var(--muted)}
-.slide{display:none;flex-direction:column;align-items:center;text-align:center;animation:in .5s ease}
-.slide.on{display:flex}
-@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.shake{animation:shake .25s infinite}
-@keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.2)}}
-.beat{animation:beat 1.2s infinite}
-input[type=range]{width:100%;accent-color:#ff4d8d}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.on-pk{background:linear-gradient(135deg,#ff8fb8,#ff4d8d)!important;color:#fff!important;border-color:#ff4d8d!important}
-.letter p{margin:0 0 .75rem}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Ryanti ♥ — Dari Rangga</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        hand: ['"Caveat"', 'cursive'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: radial-gradient(circle at 50% 25%, #2b1a2e 0%, #170f1d 48%, #0b0811 100%);
+            color: #fdf2f8;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .glow-title {
+            text-shadow:
+                0 0 12px rgba(255, 130, 178, 0.8),
+                0 0 28px rgba(244, 114, 182, 0.55),
+                0 0 48px rgba(192, 132, 252, 0.35);
+            animation: softPulse 3.2s ease-in-out infinite;
+        }
+
+        @keyframes softPulse {
+            0%, 100% {
+                filter: brightness(1);
+                transform: translateY(0);
+            }
+            50% {
+                filter: brightness(1.18);
+                transform: translateY(-2px);
+            }
+        }
+
+        .glass-panel {
+            background: rgba(28, 17, 34, 0.58);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 192, 218, 0.22);
+            box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.65);
+        }
+
+        #btn-no {
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        #btn-yes {
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+
+        .cursor-blink {
+            animation: blink 0.9s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        canvas {
+            display: block;
+            touch-action: none;
+        }
+    </style>
 </head>
-<body class="flex flex-col items-center p-4">
-<canvas id="fx"></canvas>
-<!-- Ganti "LAGU_KAMU_DISINI.mp3" dengan nama file lagumu -->
-<audio id="bgm" loop preload="auto"><source src="lagu.mp3" type="audio/mpeg"></audio>
+<body class="relative flex flex-col justify-between min-h-screen select-none">
 
-<header class="relative z-10 w-full max-w-lg flex items-center justify-between card rounded-full px-4 py-2 mt-1">
-  <div id="dots" class="flex gap-1"></div>
-  <span id="lbl" class="text-xs font-medium" style="color:var(--pk)">1 / 15</span>
-  <button id="mbtn" onclick="toggleMusic()" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-pink-100 text-pink-600">🎵 Musik: Off</button>
-</header>
-<main class="relative z-10 w-full max-w-lg my-4"><div id="stage" class="card rounded-3xl p-6"></div></main>
-<footer class="relative z-10 text-xs muted pb-2 text-center">Dibuat dengan tulus dan banyak senyuman untuk <b style="color:var(--pk)">Ryanti Fercilia Rondo</b> 🌸</footer>
+    <!-- Fullscreen Background / 3D Bouquet Canvas -->
+    <canvas id="bouquet-canvas" class="fixed inset-0 w-full h-full z-0"></canvas>
 
-<script>
-const TOTAL=15, MUSIC_START=9; // musik mulai otomatis di slide 9 (Pengakuan)
-const $=id=>document.getElementById(id);
-const bgm=$('bgm');let musicOn=false,manual=false,cur=1;
-const em=e=>`<div class="text-5xl mb-2 beat">${e}</div>`;
-const H=t=>`<h2 class="text-xl font-bold mb-3" style="color:#d6336c">${t}</h2>`;
-const P=a=>`<div class="letter box w-full rounded-2xl p-4 text-left text-sm leading-relaxed mb-2">${a.map(x=>`<p>${x}</p>`).join('')}</div>`;
+    <!-- Top Right Edit Button -->
+    <div class="fixed top-4 right-4 z-30 flex items-center gap-2">
+        <button id="btn-open-editor" title="Edit nama & pesan"
+            class="p-2.5 rounded-full glass-panel text-pink-200 hover:text-white hover:border-pink-300/60 transition-all active:scale-95">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+        </button>
+    </div>
 
-const S=[
-/*1*/`${em('💌')}<span class="px-3 py-1 rounded-full bg-pink-100 text-pink-600 text-xs font-semibold mb-2">☀️ HAPPY SUNDAY ☀️</span>
-<h1 class="text-2xl font-bold mb-2">Happy Sunday, <span style="color:var(--pk)">Ryanti Fercilia Rondo!</span> 🌸</h1>
-<p class="text-sm muted mb-4">Selamat hari Minggu! Semoga hari ini menyenangkan dan penuh hal baik buat kamu. Ada halaman kecil yang dibuat khusus buat kamu hari ini. Karena isinya lumayan panjang, siapkan dirimu dan baca pelan-pelan yaa. Tapi baca peringatan pentingnya dulu 👇</p>
-<div class="w-full text-left text-sm rounded-2xl p-3 mb-4 border-2 border-dashed border-pink-300 bg-pink-50 text-pink-900"><b>⚠️ Peringatan Medis Penting:</b> membuka pesan ini bisa menyebabkan gejala <em>senyum-senyum sendiri tanpa sadar</em>, pipi agak hangat, dan bingung mau bereaksi apa. Tapi tenang, 100% aman kok!</div>
-<p id="tip" class="text-sm min-h-[22px] mb-3" style="color:var(--pk)">Siap buka pesannya sekarang? 😊</p>
-<div class="w-full min-h-[110px] flex flex-col items-center justify-center gap-3">
-<button onclick="start()" class="btn px-6 py-3.5 rounded-2xl w-full">Buka Pesannya 💌</button>
-<button id="run" onmouseenter="dodge()" onclick="dodge()" class="box px-5 py-3 rounded-2xl text-sm transition-transform duration-200">Nggak Mau Buka 😝</button></div>`,
+    <!-- Top Glowing Recipient Header -->
+    <header class="relative z-10 w-full pt-5 sm:pt-7 px-4 text-center pointer-events-none">
+        <p class="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-pink-200/75 mb-1">
+            A Bouquet Made For You
+        </p>
+        <h1 id="display-to" class="glow-title font-serif text-3xl sm:text-5xl font-semibold text-pink-100">
+            Untuk Ryanti ♥
+        </h1>
+    </header>
 
-/*2*/`${em('🔬')}${H('Alat Ukur Efek “Ryanti” 📈')}
-<p class="text-sm muted mb-3">Sebelum masuk ke pesan yang sebenarnya, kita lakukan tes ilmiah super serius dulu. Pilih satu alasan kenapa <b>Ryanti</b> sering bikin orang salah fokus:</p>
-<div class="w-full space-y-2 mb-4 text-left text-sm">
-<button class="q box w-full p-3 rounded-xl" onclick="quiz(this,'Senyumnya memang manis banget! ☕🌸')">A. Kalau lagi senyum, manisnya kebangetan 😊</button>
-<button class="q box w-full p-3 rounded-xl" onclick="quiz(this,'Auranya positif dan asik dilihat ✨')">B. Cara dia jadi diri sendiri yang apa adanya ✨</button>
-<button class="q box w-full p-3 rounded-xl" onclick="quiz(this,'Fix valid 1000%! Paket lengkap 😆💖')">C. Dua-duanya bener! Bikin kagum terus 🤭</button></div>
-<div class="box w-full rounded-2xl p-3 mb-2" id="mbox"><div class="flex justify-between text-xs font-semibold" style="color:var(--pk)"><span>Tingkat Kegemasan Ryanti</span><b id="mval">0%</b></div>
-<div class="h-3 rounded-full bg-pink-100 mt-2 overflow-hidden"><div id="mbar" class="h-full w-0 bg-gradient-to-r from-pink-400 to-rose-300 transition-all duration-500"></div></div>
-<p id="mst" class="text-xs muted mt-2 italic">👆 Klik salah satu jawaban buat mulai mengukur!</p></div>`,
+    <!-- Middle Spacer (keeps bouquet center stage) -->
+    <div class="flex-1 min-h-[260px] sm:min-h-[340px] pointer-events-none"></div>
 
-/*3*/`${em('🔋')}${H('Bantu Kumpulin Nyali!')}
-<p class="text-sm muted mb-3">Jujur, aku butuh sedikit dorongan untuk jujur. <b>Spam-klik (ketuk cepat)</b> tombol petir di bawah buat ngisi baterai nyaliku sampai 100%!</p>
-<div class="box w-full rounded-2xl p-3 mb-4">
-<div class="h-4 rounded-full bg-pink-100 overflow-hidden relative"><div id="cbar" class="h-full w-0 bg-gradient-to-r from-pink-400 to-rose-400 transition-all duration-100"></div><span id="ctxt" class="absolute inset-0 text-[10px] font-bold text-center mt-0.5 text-pink-800">0%</span></div>
-<p id="cst" class="text-xs mt-2 font-semibold" style="color:var(--pk)">Ayo ketuk yang cepat!! 🔥</p></div>
-<button id="cbtn" onclick="tapC()" class="w-24 h-24 rounded-full text-4xl shadow-lg active:scale-90 transition-transform" style="background:var(--soft);border:3px solid var(--pk)">⚡</button>`,
+    <!-- Bottom Interactive Overlay: Message, Buttons & Controls -->
+    <footer class="relative z-20 w-full max-w-2xl mx-auto px-4 pb-5 sm:pb-7 space-y-3">
+        <!-- Typewriter Message Card -->
+        <div class="glass-panel rounded-3xl px-5 py-4 sm:px-7 sm:py-5 text-center">
+            <div class="min-h-[54px] sm:min-h-[60px] flex items-center justify-center">
+                <p class="text-sm sm:text-base text-pink-50 leading-relaxed font-medium">
+                    <span id="typewriter-text"></span><span class="cursor-blink text-pink-300">|</span>
+                </p>
+            </div>
+            <p id="display-from" class="font-hand text-2xl text-pink-300 mt-1 text-right">
+                — Rangga
+            </p>
 
-/*4*/`<div id="h4" class="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center text-3xl mb-2">💓</div>${H('Tingkat Deg-degan Rangga 📈')}
-<p class="text-sm muted mb-3">Nyali udah terisi penuh berkat kamu! Tapi sekarang geser slider di bawah ini sampai mentok buat lihat seberapa deg-degannya <b>Rangga Sudirman</b> pas bikin halaman ini!</p>
-<div id="sbox" class="box w-full rounded-2xl p-5 mb-2"><input type="range" min="0" max="100" value="0" oninput="slide(this.value)">
-<div class="flex justify-between text-xs muted mt-2"><span>Santai</span><b id="sv" style="color:var(--pk)">0%</b><span>Panik!</span></div></div>`,
+            <!-- Action Buttons -->
+            <div id="action-area" class="mt-3 pt-3 border-t border-pink-200/15">
+                <p id="playful-hint" class="text-xs text-pink-200/85 mb-2.5 min-h-[16px]"></p>
+                <div class="flex flex-wrap items-center justify-center gap-3 relative min-h-[48px]">
+                    <button id="btn-yes"
+                        class="px-6 py-2.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-400 hover:from-pink-400 hover:to-rose-300 text-white font-semibold text-sm shadow-lg shadow-pink-500/35 active:scale-95 inline-flex items-center gap-1.5 z-20">
+                        <span>Maafin</span>
+                        <span aria-hidden="true">♥</span>
+                    </button>
+                    <button id="btn-no"
+                        class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-pink-200/30 text-pink-100 text-sm font-medium z-10">
+                        Masih Ngambek
+                    </button>
+                </div>
+            </div>
 
-/*5*/`${em('🌷')}${H('Awal Ceritanya')}${P([
-'Hai Ryanti. Tadi sudah seru-seruan sedikit supaya kamu nggak tegang membaca ini, hehe. Mulai dari sini, aku mau bercerita dengan lebih jujur dan lebih pelan.',
-'Aku nggak ingat persis kapan semuanya dimulai, tapi yang pasti perasaan ini sudah agak lama kusimpan. Rasanya bukan satu momen besar yang tiba-tiba, tapi banyak hal kecil yang pelan-pelan menumpuk: obrolan ringan, tawa kecil, dan caramu menanggapi sesuatu.',
-'Awalnya aku kira itu hanya rasa kagum biasa. Tapi makin lama aku sadar, kehadiranmu selalu meninggalkan perasaan hangat yang bertahan lebih lama dari obrolannya sendiri.'])}`,
+            <!-- Thank-you state after clicking Maafin -->
+            <div id="success-area" class="hidden mt-3 pt-3 border-t border-pink-200/15 fade-in">
+                <p class="font-serif text-xl sm:text-2xl text-pink-100 font-semibold">
+                    Makasih ya Ryanti udah maafin Rangga ♥
+                </p>
+                <p class="text-xs sm:text-sm text-pink-200/85 mt-1">
+                    Aku nggak mau ngasih janji kosong lagi. Aku bakal buktikan lewat tindakan. Semoga hari kamu manis terus ya cantik ✨
+                </p>
+            </div>
+        </div>
 
-/*6*/`${em('🎁')}${H('3 Hal yang Kukagumi dari Kamu')}<p class="text-sm muted mb-3">Ketuk ketiga kartu ini satu per satu 👇</p>
-<div class="w-full space-y-2.5 text-sm">
-<button class="cx box w-full p-4 rounded-2xl text-left" onclick="oc(this,'<b>① Senyummu.</b> Senyummu punya cara sendiri untuk mengubah suasana. Hari yang tadinya biasa saja bisa terasa lebih hangat hanya karena kamu tersenyum.','g1',6)">① Ketuk untuk buka 🤍</button>
-<button class="cx box w-full p-4 rounded-2xl text-left" onclick="oc(this,'<b>② Kamu apa adanya.</b> Kamu nggak berusaha jadi orang lain. Caramu bercerita dan tertawa terasa jujur, dan itu bikin gemas.','g1',6)">② Ketuk untuk buka 🤍</button>
-<button class="cx box w-full p-4 rounded-2xl text-left" onclick="oc(this,'<b>③ Kebaikan kecilmu.</b> Hal-hal sederhana seperti mendengarkan orang lain dengan sungguh-sungguh. Itu yang paling membekas buatku.','g1',6)">③ Ketuk untuk buka 🤍</button></div>`,
+        <!-- Bottom Control Bar -->
+        <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+            <button id="ctrl-pause"
+                class="glass-panel px-3.5 py-2 rounded-full text-pink-100 hover:border-pink-300/60 transition active:scale-95 inline-flex items-center gap-1.5">
+                <span id="ctrl-pause-icon">⏸</span>
+                <span id="ctrl-pause-label">Pause</span>
+            </button>
+            <button id="ctrl-reverse"
+                class="glass-panel px-3.5 py-2 rounded-full text-pink-100 hover:border-pink-300/60 transition active:scale-95">
+                ⇄ Balik Arah
+            </button>
+            <button id="ctrl-slower"
+                class="glass-panel px-3 py-2 rounded-full text-pink-100 hover:border-pink-300/60 transition active:scale-95"
+                title="Perlambat">
+                −
+            </button>
+            <span id="ctrl-speed" class="text-pink-200/80 px-1.5 tabular-nums">1.0x</span>
+            <button id="ctrl-faster"
+                class="glass-panel px-3 py-2 rounded-full text-pink-100 hover:border-pink-300/60 transition active:scale-95"
+                title="Percepat">
+                +
+            </button>
+            <button id="ctrl-next"
+                class="glass-panel px-3.5 py-2 rounded-full text-pink-100 hover:border-pink-300/60 transition active:scale-95">
+                Pesan Berikutnya →
+            </button>
+            <button id="ctrl-replay"
+                class="glass-panel px-3.5 py-2 rounded-full text-pink-100 hover:border-pink-300/60 transition active:scale-95"
+                title="Ulangi animasi mekar">
+                ↻ Ulang Mekar
+            </button>
+        </div>
+    </footer>
 
-/*7*/`${em('📸')}${H('Hal-hal Kecil yang Kuingat')}${P([
-'Ada banyak detail kecil tentangmu yang entah kenapa selalu nyangkut di kepalaku. Cara kamu tertawa waktu sesuatu benar-benar lucu, cara kamu bercerita dengan semangat, bahkan cara kamu mengatakan hal-hal sederhana dengan nada yang khas.',
-'Mungkin buatmu itu semua biasa saja. Tapi buatku, justru hal-hal biasa itulah yang membuat kamu terasa istimewa. Kamu nggak perlu melakukan apa-apa yang luar biasa; menjadi dirimu sendiri saja sudah lebih dari cukup untuk membuat seseorang merasa beruntung bisa mengenalmu.'])}`,
+    <!-- Edit Modal -->
+    <div id="editor-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="glass-panel rounded-3xl p-6 w-full max-w-md border border-pink-200/30 fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="font-serif text-2xl font-semibold text-pink-100">Edit Pesan Buket</h2>
+                <button id="btn-close-editor" class="p-1.5 rounded-full hover:bg-white/10 text-pink-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18"/>
+                        <path d="m6 6 12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="space-y-3.5">
+                <div>
+                    <label class="block text-xs text-pink-200/80 mb-1">Nama Penerima</label>
+                    <input id="input-to" type="text"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-pink-200/25 text-white text-sm focus:outline-none focus:ring-2 focus:ring-pink-400/60">
+                </div>
+                <div>
+                    <label class="block text-xs text-pink-200/80 mb-1">Nama Pengirim</label>
+                    <input id="input-from" type="text"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-pink-200/25 text-white text-sm focus:outline-none focus:ring-2 focus:ring-pink-400/60">
+                </div>
+                <div>
+                    <label class="block text-xs text-pink-200/80 mb-1">Pesan Utama</label>
+                    <textarea id="input-msg" rows="3"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-pink-200/25 text-white text-sm focus:outline-none focus:ring-2 focus:ring-pink-400/60"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button id="btn-cancel-editor"
+                        class="px-4 py-2 rounded-full text-sm text-pink-200 hover:bg-white/10">
+                        Batal
+                    </button>
+                    <button id="btn-save-editor"
+                        class="px-5 py-2 rounded-full text-sm font-semibold bg-gradient-to-r from-pink-500 to-rose-400 text-white shadow">
+                        Simpan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-/*8*/`${em('🗝️')}${H('Kenapa Aku Berani Cerita')}${P([
-'Mungkin kamu bertanya-tanya, kenapa aku memilih menyampaikannya lewat halaman seperti ini. Jawabannya sederhana: aku ingin kamu membaca semuanya dengan tenang, tanpa tatapan yang bikin canggung, dan tanpa tekanan untuk langsung memikirkan jawaban.',
-'Aku ingin menyampaikannya dengan cara yang sopan dan lucu. Aku nggak mau perasaan ini jadi beban yang disimpan sendirian, tapi aku juga nggak mau menyampaikannya dengan cara yang membuatmu nggak nyaman.',
-'Jadi anggap saja ini surat kecil yang boleh kamu baca kapan saja, sepelan yang kamu mau.'])}`,
+    <script>
+        /* =========================================================
+         * 1. PERSONALIZED DATA
+         * ========================================================= */
+        let toName = "Ryanti";
+        let fromName = "Rangga";
+        let messages = [
+            "Maaf ya Ryanti, hari Senin kemarin nggak jadi jemput. Maaf banget, jangan marah lagi ya cantik ♥",
+            "Aku sadar udah bikin kamu kecewa beberapa kali, jadi kali ini aku nggak mau asal ngomong janji lagi.",
+            "Aku kasih bunga ini buat kamu, semoga pelan-pelan bisa bikin kamu senyum lagi ya ✨"
+        ];
 
-/*9*/`${em('🌸')}${H('Untuk Ryanti Fercilia Rondo 💌')}
-<div class="box w-full rounded-2xl p-4 text-left text-sm mb-2"><p class="hand text-2xl mb-1" style="color:var(--pk)">Hai Ryanti,</p>
-<p class="muted mb-3">Setelah semua cerita tadi, ini bagian paling jujurnya. Gosok kotak rahasia di bawah ini buat lihat isi suratnya!</p>
-<div class="relative w-full h-44 rounded-xl overflow-hidden box bg-pink-50 flex flex-col items-center justify-center p-3 text-center">
-<p class="font-bold text-base" style="color:var(--pk)">“Aku suka sama kamu, Ryanti.” 💖</p>
-<p class="text-xs mt-2 leading-relaxed">Aku beneran kagum sama sosokmu, cara kamu tersenyum, dan caramu jadi diri sendiri yang selalu manis di mataku. Perasaan ini tulus, bukan main-main.</p>
-<p class="hand text-lg text-right w-full border-t border-pink-200 mt-2 pt-1">Dari: Rangga Sudirman</p>
-<canvas id="scratch" class="absolute inset-0 w-full h-full cursor-pointer touch-none"></canvas>
-</div></div>`,
+        const playfulHints = [
+            "Jangan marah lagi dong Ryanti 🥺",
+            "Masa nggak mau maafin Rangga sih? 🌸",
+            "Udah ya ngambeknya, pencet Maafin aja ♥",
+            "Aku beneran nyesel, kali ini aku mau belajar lebih baik 😢",
+            "Tuh tombol Maafin-nya makin gede biar gampang dipencet hehe"
+        ];
 
-/*10*/`${em('🤲')}${H('Apa yang Kuharapkan (dan Tidak)')}${P([
-'Aku mau jujur soal ini. Aku <b>tidak</b> mengharapkan balasan apa pun, tidak menuntut jawaban, dan tidak menunggu jawaban pasti darimu. Aku juga tidak ingin kamu merasa harus melakukan sesuatu karena sudah membaca ini.',
-'Yang kuharapkan hanya satu: kamu tahu bahwa ada seseorang yang tulus mengagumimu. Itu saja. Apa pun perasaanmu, apa pun yang kamu pilih, semuanya sah dan aku akan menghargainya.',
-'Jadi kamu nggak perlu buru-buru, dan nggak perlu menjawab apa-apa. Kalau suatu hari nanti kamu ingin bercerita, aku ada di sini. Kalau tidak, itu juga baik-baik saja.'])}`,
+        /* =========================================================
+         * 2. DOM ELEMENTS & UI STATE
+         * ========================================================= */
+        const canvas = document.getElementById('bouquet-canvas');
+        const ctx = canvas.getContext('2d');
 
-/*11*/`${em('🕊️')}${H('Jangan Merasa Terbebani Yaa 😊')}
-<div class="box w-full rounded-2xl p-4 text-left text-sm mb-2 space-y-3">
-<p>Ryanti, aku ingin kamu tenang setelah membaca pengakuan tadi. <b>Aku mengungkapkan ini bukan untuk menuntut apa pun.</b> Aku hanya ingin jujur, dan berharap pertemanan kita tetap nyaman seperti biasa. 🌸</p>
-<p class="text-xs font-semibold" style="color:var(--pk)">📌 Centang janji ini dulu biar bisa lanjut:</p>
-<label class="flex gap-3 items-start"><input type="checkbox" class="jk w-5 h-5 accent-pink-500" onchange="chk()"> Kamu nggak wajib balas perasaanku.</label>
-<label class="flex gap-3 items-start"><input type="checkbox" class="jk w-5 h-5 accent-pink-500" onchange="chk()"> Aku janji nggak bakal ngejauh dan bikin canggung.</label>
-<label class="flex gap-3 items-start"><input type="checkbox" class="jk w-5 h-5 accent-pink-500" onchange="chk()"> Aku janji kita tetep asik seperti biasanya! ✨</label></div>`,
+        const displayTo = document.getElementById('display-to');
+        const displayFrom = document.getElementById('display-from');
+        const typewriterEl = document.getElementById('typewriter-text');
+        const playfulHint = document.getElementById('playful-hint');
+        const actionArea = document.getElementById('action-area');
+        const successArea = document.getElementById('success-area');
 
-/*12*/`${em('🌈')}${H('Harapan untuk Kamu')}<p class="text-sm muted mb-3">Apa pun jawabanmu, ini harapan tulus dari aku. Ketuk satu per satu 👇</p>
-<div class="w-full space-y-2.5 text-sm">
-<button class="cy box w-full p-4 rounded-2xl text-left" onclick="oc(this,'<b>Semoga kamu selalu bahagia.</b> Bukan hanya di hari yang menyenangkan, tapi juga di hari yang berat. Semoga selalu ada hal kecil yang bikin senyum.','g2',0)">① Ketuk untuk buka 🤍</button>
-<button class="cy box w-full p-4 rounded-2xl text-left" onclick="oc(this,'<b>Semoga mimpi-mimpimu tercapai.</b> Apa pun yang sedang kamu usahakan, semoga langkahmu dimudahkan.','g2',0)">② Ketuk untuk buka 🤍</button>
-<button class="cy box w-full p-4 rounded-2xl text-left" onclick="oc(this,'<b>Semoga kamu dikelilingi orang-orang baik.</b> Yang menghargaimu apa adanya, dan membuatmu merasa aman.','g2',0)">③ Ketuk untuk buka 🤍</button></div>`,
+        const btnYes = document.getElementById('btn-yes');
+        const btnNo = document.getElementById('btn-no');
 
-/*13*/`${em('✉️')}${H('Surat Penutup')}${P([
-'Happy Sunday sekali lagi, Ryanti ☀️ Semoga Minggumu hangat, tenang, dan penuh senyum. Terima kasih sudah membaca sampai sejauh ini. Aku menghargai waktu yang kamu luangkan untuk semuanya.',
-'Apa pun yang kamu rasakan sekarang, entah senang, kaget, salting, bingung, atau campur aduk, semuanya wajar. Kamu boleh merasakannya dengan caramu sendiri.',
-'Yang pasti, aku bersyukur pernah mengenal sosok sepertimu. Dan apa pun yang terjadi setelah ini, aku akan tetap menghargaimu sebagai seseorang yang istimewa.',
-'<span class="hand text-xl" style="color:var(--pk)">Dengan tulus, Rangga Sudirman 🤍</span>'])}`,
+        const ctrlPause = document.getElementById('ctrl-pause');
+        const ctrlPauseIcon = document.getElementById('ctrl-pause-icon');
+        const ctrlPauseLabel = document.getElementById('ctrl-pause-label');
+        const ctrlReverse = document.getElementById('ctrl-reverse');
+        const ctrlSlower = document.getElementById('ctrl-slower');
+        const ctrlFaster = document.getElementById('ctrl-faster');
+        const ctrlSpeed = document.getElementById('ctrl-speed');
+        const ctrlNext = document.getElementById('ctrl-next');
+        const ctrlReplay = document.getElementById('ctrl-replay');
 
-/*14*/`${em('💐')}${H('Makasih Udah Baca, Ryanti! ✨')}<p class="text-sm muted mb-3">Pilih reaksi jujurmu setelah membaca semuanya:</p>
-<div class="grid grid-cols-2 gap-2.5 w-full mb-3 text-xs font-semibold">
-<button class="box p-3 rounded-2xl" onclick="rx(0)"><div class="text-2xl">😊🌸</div>Senyum-senyum Dikit</button>
-<button class="box p-3 rounded-2xl" onclick="rx(1)"><div class="text-2xl">😂✨</div>Ketawa karena Lucu</button>
-<button class="box p-3 rounded-2xl" onclick="rx(2)"><div class="text-2xl">🙈💖</div>Agak Salting Dikit</button>
-<button class="box p-3 rounded-2xl" onclick="rx(3)"><div class="text-2xl">🥺🤍</div>Terharu &amp; Makasih</button></div>
-<div id="rx" class="hidden w-full rounded-2xl p-4 text-left text-white" style="background:linear-gradient(135deg,#ff8fb8,#ff4d8d)"><p id="rxd" class="text-sm mb-3"></p>
-<button onclick="cp()" class="bg-white text-xs font-semibold px-3 py-2 rounded-xl" style="color:var(--pk)">📋 Salin Balasan ke Rangga</button><span id="toast2" class="hidden text-xs ml-2">Tersalin! 💬</span></div>`,
+        const editorModal = document.getElementById('editor-modal');
+        const btnOpenEditor = document.getElementById('btn-open-editor');
+        const btnCloseEditor = document.getElementById('btn-close-editor');
+        const btnCancelEditor = document.getElementById('btn-cancel-editor');
+        const btnSaveEditor = document.getElementById('btn-save-editor');
+        const inputTo = document.getElementById('input-to');
+        const inputFrom = document.getElementById('input-from');
+        const inputMsg = document.getElementById('input-msg');
 
-/*15*/`${em('🎟️')}${H('Sertifikat Resmi Hari Ini')}
-<div class="w-full rounded-2xl p-4 mb-4 bg-pink-50 border-2 border-dashed border-pink-300"><p class="text-[11px] uppercase tracking-wider font-semibold" style="color:#b0245e">Dengan ini dinyatakan bahwa</p>
-<p class="hand text-3xl font-bold my-1" style="color:var(--pk)">Ryanti Fercilia Rondo</p>
-<p class="text-xs muted">resmi dinobatkan sebagai alasan Rangga Sudirman senyum-senyum sendiri hari ini, dan sebagai orang yang berhasil membaca 15 halaman penuh perasaan sampai habis. Selamat dan terima kasih! ✨</p></div>
-<div class="flex justify-between w-full"><button onclick="go(1)" class="text-xs underline" style="color:var(--pk)">🔄 Baca Ulang dari Awal</button><button onclick="burst(45)" class="bg-pink-100 text-pink-600 text-xs font-semibold px-4 py-2.5 rounded-xl">🎉 Hujan Hati!</button></div>`
-];
+        let paused = false;
+        let spinDir = 1;
+        let spinSpeed = 0.55;
+        let speedMultiplier = 1.0;
+        let angle = 0;
+        let noAttempts = 0;
 
-const GATED=[2,3,4,6,9,11];
-$('stage').innerHTML=S.map((h,i)=>{const n=i+1;
-  const nav=n===15?'':`<div class="flex justify-between w-full mt-4">${n>1?`<button onclick="go(${n-1})" class="muted text-sm px-3">← Kembali</button>`:'<span></span>'}${n>1?`<button id="n${n}" ${GATED.includes(n)?'disabled':''} onclick="go(${n+1})" class="btn px-6 py-3 rounded-xl">Lanjut 👉</button>`:''}</div>`;
-  return `<section class="slide${n===1?' on':''}" data-s="${n}">${h}${nav}</section>`}).join('');
-$('dots').innerHTML=Array.from({length:TOTAL},()=>'<span class="h-2 rounded-full transition-all"></span>').join('');
-function paint(){[...$('dots').children].forEach((d,i)=>d.className='h-2 rounded-full transition-all '+(i+1===cur?'w-4 bg-pink-500':i+1<cur?'w-2 bg-pink-400':'w-2 bg-pink-200'));$('lbl').textContent=cur+' / '+TOTAL}
-const un=n=>{const b=$('n'+n);if(b)b.disabled=false};
-function go(n){document.querySelectorAll('.slide').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));cur=n;paint();beep(700);scrollTo(0,0);
-  if(n>=MUSIC_START&&!musicOn&&!manual)playMusic();if([9,13,15].includes(n))burst(24);
-  if(n===9&&!scInit)setTimeout(initSc,200)}
-function mui(){$('mbtn').textContent=musicOn?'🎶 Musik: On':'🎵 Musik: Off'}
-function playMusic(){bgm.play().then(()=>{musicOn=true;mui()}).catch(()=>{})}
-function toggleMusic(){manual=true;if(musicOn){bgm.pause();musicOn=false;mui()}else playMusic()}
-function start(){burst(18);if(MUSIC_START<=1)playMusic();go(2)}
+        /* Typewriter state */
+        let msgIndex = 0;
+        let charCount = 0;
+        let typeTimer = 0;
+        let msgHoldTimer = 0;
 
-const tips=["Eits nggak kena! Tombolnya licin 😜","Masa Ryanti nggak penasaran sih? 🥺👉👈","Tombolnya lagi cuti hari ini! 🏃‍♂️💨","Kurang cepet tangannya hehe 💌","Tombolnya kabur takut dicuekin 😂"];let dc=0;
-function dodge(){const b=$('run');dc++;if(dc>=6){b.textContent='Yaudah Deh Aku Buka 😆💌';b.onmouseenter=null;b.style.transform='none';b.onclick=start;$('tip').textContent='Udah nyerah aja, takdir berkata klik! 😆✨';return}
-  $('tip').textContent=tips[(dc-1)%tips.length];b.style.transform=`translate(${(Math.random()-.5)*140}px,${(Math.random()-.5)*60}px) rotate(${(Math.random()-.5)*14}deg)`}
+        function startMessage(index) {
+            msgIndex = ((index % messages.length) + messages.length) % messages.length;
+            charCount = 0;
+            typeTimer = 0;
+            msgHoldTimer = 0;
+            typewriterEl.textContent = '';
+        }
 
-function quiz(btn,fb){document.querySelectorAll('.q').forEach(b=>b.classList.remove('on-pk'));btn.classList.add('on-pk');$('mbar').style.width='100%';$('mbox').classList.add('shake');setTimeout(()=>$('mbox').classList.remove('shake'),900);
-  let p=12;const t=setInterval(()=>{p+=Math.floor(Math.random()*850)+320;if(p>=9999){clearInterval(t);$('mval').textContent='9.999% 💥';$('mst').textContent='🚨 Alat ukurnya rusak! '+fb;un(2);burst(20)}else $('mval').textContent=p+'%'},60)}
+        function updateTypewriter(dt) {
+            const current = messages[msgIndex] || "";
+            if (charCount < current.length) {
+                typeTimer += dt;
+                const cps = 32;
+                const step = Math.floor(typeTimer * cps);
+                if (step > 0) {
+                    typeTimer -= step / cps;
+                    charCount = Math.min(current.length, charCount + step);
+                    typewriterEl.textContent = current.slice(0, charCount);
+                }
+            } else {
+                msgHoldTimer += dt;
+                if (msgHoldTimer > 7.5 && messages.length > 1) {
+                    startMessage(msgIndex + 1);
+                }
+            }
+        }
 
-let clvl=0,civ=null,cfull=false;
-function tapC(){if(cfull)return;clvl+=8;beep(400);if(!civ)civ=setInterval(()=>{if(clvl>0&&!cfull){clvl-=1.5;if(clvl<0)clvl=0;updC()}},100);
-  if(clvl>=100){clvl=100;cfull=true;clearInterval(civ);$('cst').textContent="Nyali MAX! ⚡";$('cbtn').style.display='none';un(3);burst(20);beep(880)}updC()}
-function updC(){$('cbar').style.width=clvl+'%';$('ctxt').textContent=Math.floor(clvl)+'%'}
+        /* =========================================================
+         * 3. 3D MATH & BOUQUET SCENE SETUP
+         * ========================================================= */
+        function easeOutCubic(x) {
+            x = Math.min(1, Math.max(0, x));
+            return 1 - Math.pow(1 - x, 3);
+        }
 
-let hb=null;
-function slide(v){$('sv').textContent=v+'%';const f=+v===100;$('sbox').classList.toggle('shake',f);$('h4').classList.toggle('beat',f);if(f)un(4);if(f&&!hb){beep(80,.3);hb=setInterval(()=>beep(80,.3),700)}else if(!f&&hb){clearInterval(hb);hb=null}}
+        function easeOutBack(x) {
+            x = Math.min(1, Math.max(0, x));
+            const c1 = 1.70158;
+            const c3 = c1 + 1;
+            return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+        }
 
-function oc(b,html,grp,sn){b.innerHTML=html;b.classList.add('on-pk');b.dataset[grp]=1;beep(880);burst(10);
-  if(sn&&document.querySelectorAll(`button[data-${grp}]`).length===3)un(sn)}
+        function seededRandom(seed) {
+            let s = seed % 2147483647;
+            if (s <= 0) s += 2147483646;
+            return () => {
+                s = (s * 16807) % 2147483647;
+                return (s - 1) / 2147483646;
+            };
+        }
 
-let scInit=false;
-function initSc(){if(scInit)return;const cv=$('scratch');if(!cv)return;const cx=cv.getContext('2d');
-  cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;cx.fillStyle='#ffc2d9';cx.fillRect(0,0,cv.width,cv.height);
-  cx.font='bold 16px Fredoka';cx.fillStyle='#ff4d8d';cx.textAlign='center';cx.fillText('✨ Gosok di sini! ✨',cv.width/2,cv.height/2);
-  let dn=false,rv=false;const gp=e=>{const r=cv.getBoundingClientRect();let x=e.clientX,y=e.clientY;if(e.touches){x=e.touches[0].clientX;y=e.touches[0].clientY}return{x:x-r.left,y:y-r.top}};
-  const sc=(x,y)=>{if(rv)return;cx.globalCompositeOperation='destination-out';cx.beginPath();cx.arc(x,y,22,0,Math.PI*2);cx.fill();
-    let d=cx.getImageData(0,0,cv.width,cv.height).data,t=0;for(let i=3;i<d.length;i+=4)if(d[i]<128)t++;
-    if(t/(d.length/4)>0.45){rv=true;cv.style.transition='opacity .6s';cv.style.opacity='0';setTimeout(()=>{cv.style.display='none';burst(30);beep(880);un(9)},600)}};
-  cv.onmousedown=e=>{dn=true;sc(gp(e).x,gp(e).y)};cv.onmousemove=e=>{if(dn)sc(gp(e).x,gp(e).y)};window.addEventListener('mouseup',()=>dn=false);
-  cv.addEventListener('touchstart',e=>{dn=true;sc(gp(e).x,gp(e).y);e.preventDefault()},{passive:false});cv.addEventListener('touchmove',e=>{if(dn)sc(gp(e).x,gp(e).y);e.preventDefault()},{passive:false});
-  window.addEventListener('touchend',()=>dn=false);scInit=true}
+        function rotate3D(x, y, z, ca, sa, ct, st) {
+            const xr = x * ca - z * sa;
+            const zr = x * sa + z * ca;
+            const yt = y * ct - zr * st;
+            const zt = y * st + zr * ct;
+            return { x: xr, y: yt, z: zt };
+        }
 
-function chk(){const a=[...document.querySelectorAll('.jk')].every(c=>c.checked);const b=$('n11');if(b)b.disabled=!a;if(a){burst(15);beep(900)}}
+        function norm3(x, y, z) {
+            const m = Math.hypot(x, y, z) || 1;
+            return { x: x / m, y: y / m, z: z / m };
+        }
 
-const RX=[['Seneng banget kalau halaman ini bisa bikin kamu senyum. Jangan lupa senyum terus yaa 🌸','Hai Rangga! Aku udah baca semuanya sambil senyum-senyum sendiri 😊🌸 Makasih yaa udah jujur!'],
-['Hahaha syukurlah interaksinya bikin kamu ketawa! Yang penting kamu terhibur 😆','Hahaha Rangga, aku baca sampai habis! Lucu banget interaksinya 😂✨ Makasih yaa!'],
-['Tarik napas dulu yaa 🤭 Ingat janjimu: nggak perlu canggung kok!','Hai Rangga! Jujur agak salting pas baca webnya 🙈💖 Tapi makasih udah nyampein dengan sopan!'],
-['Aku yang makasih karena kamu mau meluangkan waktu membaca semuanya 🥺🤍','Hai Rangga, makasih banyak buat pesan tulusnya 🥺🤍 Aku menghargai kejujuran kamu.']];
-let reply='';
-function rx(i){$('rx').classList.remove('hidden');$('rxd').textContent=RX[i][0];reply=RX[i][1];burst(40);beep(780)}
-function cp(){const ok=()=>{['toast2'].forEach(id=>$(id)&&$(id).classList.remove('hidden'))};
-  const fb=()=>{const t=document.createElement('textarea');t.value=reply;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}t.remove()};
-  try{navigator.clipboard.writeText(reply).then(ok).catch(fb)}catch(e){fb()}}
-let ac=null;function beep(f,g=.06){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),n=ac.createGain();o.frequency.value=f;n.gain.setValueAtTime(g,ac.currentTime);n.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.25);o.connect(n);n.connect(ac.destination);o.start();o.stop(ac.currentTime+.26)}catch(e){}}
-const cv=$('fx'),cx=cv.getContext('2d');let ps=[];const hs=['💖','💗','🌸','✨','💕'];
-function rs(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',rs);rs();
-function burst(n){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=Math.random()*7+2.5;ps.push({x:cv.width/2,y:cv.height/2,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2.5,z:Math.random()*14+12,a:1,e:hs[i%5]})}}
-(function loop(){cx.clearRect(0,0,cv.width,cv.height);for(let i=ps.length-1;i>=0;i--){const p=ps[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.14;p.a-=.016;if(p.a<=0){ps.splice(i,1);continue}cx.globalAlpha=p.a;cx.font=p.z+'px serif';cx.fillText(p.e,p.x,p.y)}requestAnimationFrame(loop)})();
-paint();
-</script>
+        const rand = seededRandom(2026);
+        const CEN = { x: 0, y: 0.16, z: 0 };
+        const DOME = 0.62;
+        const PIVOT_Y = 0.12;
+        const CAM_DIST = 3.8;
+        const TILT = 0.28;
+
+        const ROSE_COLORS = [
+            ['#ff3b6f', '#ff7aa2', '#ffc2d4'],
+            ['#f472b6', '#fbcfe8', '#fff1f5'],
+            ['#fb923c', '#fdba74', '#ffedd5'],
+            ['#c084fc', '#e9d5ff', '#f5f3ff'],
+            ['#fb7185', '#fda4af', '#ffe4e6'],
+        ];
+
+        const TULIP_COLORS = [
+            ['#e11d48', '#fb7185'],
+            ['#ec4899', '#f9a8d4'],
+            ['#eab308', '#fef08a'],
+            ['#9333ea', '#d8b4fe'],
+        ];
+
+        const flowers = [];
+        const leaves = [];
+        const stems = [];
+        const stars = [];
+        const petals = [];
+        const hearts = [];
+        const bursts = [];
+
+        function buildBouquet() {
+            const wish = [];
+            for (let i = 0; i < 8; i++) wish.push({ kind: 'rose', pal: ROSE_COLORS[i % ROSE_COLORS.length], r: 0.175 });
+            wish.push({ kind: 'sunflower', pal: ['#facc15', '#fde047', '#451a03'], r: 0.205 });
+            wish.push({ kind: 'sunflower', pal: ['#eab308', '#fef08a', '#3b1502'], r: 0.195 });
+            wish.push({ kind: 'lily', pal: ['#f9a8d4', '#fce7f3', '#facc15'], r: 0.185 });
+            wish.push({ kind: 'lily', pal: ['#f8fafc', '#fde2e8', '#eab308'], r: 0.18 });
+            for (let i = 0; i < 5; i++) wish.push({ kind: 'sakura', pal: ['#f9a8d4', '#fbcfe8', '#be185d'], r: 0.135 });
+            for (let i = 0; i < 4; i++) wish.push({ kind: 'daisy', pal: ['#ffffff', '#e2e8f0', '#f59e0b'], r: 0.125 });
+            for (let i = 0; i < 4; i++) wish.push({ kind: 'tulip', pal: TULIP_COLORS[i], r: 0.13 });
+            for (let i = 0; i < 3; i++) wish.push({ kind: 'hydrangea', pal: ['#60a5fa', '#bfdbfe', '#3b82f6'], r: 0.125 });
+
+            const placed = [];
+            wish.sort((a, b) => b.r - a.r);
+
+            wish.forEach((w, idx) => {
+                let factor = 0.86;
+                let pos = { x: 0, y: 0.5, z: 0 };
+                let dir = { x: 0, y: 1, z: 0 };
+                const sLo = Math.sin((w.kind === 'tulip' ? 42 : 16) * Math.PI / 180);
+                const sHi = Math.sin(84 * Math.PI / 180);
+
+                for (let attempt = 0; attempt < 360; attempt++) {
+                    if (attempt > 0 && attempt % 70 === 0) factor *= 0.92;
+                    const s = sLo + (sHi - sLo) * rand();
+                    const c = Math.sqrt(1 - s * s);
+                    const az = rand() * Math.PI * 2;
+                    dir = { x: c * Math.cos(az), y: s, z: c * Math.sin(az) };
+                    const rad = DOME * (0.86 + rand() * 0.11);
+                    pos = { x: CEN.x + dir.x * rad, y: CEN.y + dir.y * rad + 0.04, z: CEN.z + dir.z * rad };
+                    const ok = placed.every(p => Math.hypot(pos.x - p.x, pos.y - p.y, pos.z - p.z) >= factor * (w.r + p.r));
+                    if (ok) break;
+                }
+                placed.push({ x: pos.x, y: pos.y, z: pos.z, r: w.r });
+                flowers.push({
+                    kind: w.kind,
+                    pal: w.pal,
+                    r: w.r,
+                    pos,
+                    dir,
+                    seed: rand() * 6.28,
+                    delay: 0.15 + idx * 0.045,
+                });
+                stems.push({
+                    top: { x: pos.x * 0.45, y: 0.18, z: pos.z * 0.45 },
+                    bottom: { x: pos.x * 0.08, y: -0.68, z: pos.z * 0.08 },
+                });
+            });
+
+            // Eucalyptus leaves around rim
+            for (let i = 0; i < 16; i++) {
+                const az = (i / 16) * Math.PI * 2 + (rand() - 0.5) * 0.25;
+                const el = 0.28 + rand() * 0.42;
+                const c = Math.cos(el);
+                const dir = { x: c * Math.cos(az), y: Math.sin(el), z: c * Math.sin(az) };
+                leaves.push({
+                    base: { x: 0.26 * Math.cos(az), y: 0.24, z: 0.26 * Math.sin(az) },
+                    tip: { x: dir.x * 0.72, y: 0.28 + dir.y * 0.48, z: dir.z * 0.72 },
+                    az,
+                    seed: rand() * 6.28,
+                });
+            }
+
+            // Twinkling stars
+            for (let i = 0; i < 85; i++) {
+                stars.push({
+                    x: rand(),
+                    y: rand(),
+                    r: 0.7 + rand() * 1.6,
+                    phase: rand() * Math.PI * 2,
+                    speed: 0.8 + rand() * 2.2,
+                });
+            }
+
+            // Falling petals
+            for (let i = 0; i < 28; i++) {
+                petals.push(createPetal(true));
+            }
+
+            // Floating hearts
+            for (let i = 0; i < 14; i++) {
+                hearts.push({
+                    x: 0.12 + rand() * 0.76,
+                    y: rand(),
+                    size: 7 + rand() * 10,
+                    speed: 0.025 + rand() * 0.04,
+                    sway: 14 + rand() * 22,
+                    phase: rand() * Math.PI * 2,
+                    color: ['#fb7185', '#f472b6', '#fda4af', '#f9a8d4'][Math.floor(rand() * 4)],
+                });
+            }
+        }
+
+        function createPetal(randomY = false) {
+            return {
+                x: rand(),
+                y: randomY ? rand() : -0.05,
+                vx: (rand() - 0.5) * 0.02,
+                vy: 0.035 + rand() * 0.045,
+                rot: rand() * Math.PI * 2,
+                vrot: (rand() - 0.5) * 2.4,
+                size: 4 + rand() * 6,
+                color: ['#fecdd3', '#fbcfe8', '#fda4af', '#f5d0fe', '#fff1f2'][Math.floor(rand() * 5)],
+                phase: rand() * Math.PI * 2,
+            };
+        }
+
+        function triggerHeartBurst(cx, cy) {
+            for (let i = 0; i < 42; i++) {
+                const a = Math.random() * Math.PI * 2;
+                const sp = 90 + Math.random() * 260;
+                bursts.push({
+                    x: cx,
+                    y: cy,
+                    vx: Math.cos(a) * sp,
+                    vy: Math.sin(a) * sp - 110,
+                    life: 1.0,
+                    decay: 0.45 + Math.random() * 0.45,
+                    size: 8 + Math.random() * 12,
+                    color: ['#ff4d88', '#fb7185', '#f472b6', '#fde047', '#f9a8d4', '#c084fc'][Math.floor(Math.random() * 6)],
+                    isHeart: Math.random() > 0.3,
+                });
+            }
+        }
+
+        /* =========================================================
+         * 4. DRAWING HELPERS
+         * ========================================================= */
+        let viewW = window.innerWidth;
+        let viewH = window.innerHeight;
+        let dpr = 1;
+
+        function resizeCanvas() {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            viewW = window.innerWidth;
+            viewH = window.innerHeight;
+            canvas.width = Math.floor(viewW * dpr);
+            canvas.height = Math.floor(viewH * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function project(pt, ca, sa, ct, st, cx, cy, scale) {
+            const r = rotate3D(pt.x, pt.y - PIVOT_Y, pt.z, ca, sa, ct, st);
+            const f = CAM_DIST / (CAM_DIST - r.z);
+            return {
+                x: cx + r.x * f * scale,
+                y: cy - r.y * f * scale,
+                z: r.z,
+                f,
+            };
+        }
+
+        function drawHeartShape(x, y, size, color, alpha = 1) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            const s = size * 0.55;
+            ctx.moveTo(0, s * 0.65);
+            ctx.bezierCurveTo(-s * 1.3, -s * 0.25, -s * 1.1, -s * 1.3, 0, -s * 0.45);
+            ctx.bezierCurveTo(s * 1.1, -s * 1.3, s * 1.3, -s * 0.25, 0, s * 0.65);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawFlower(fl, p, scale, bloom, time) {
+            const radius = fl.r * p.f * scale * bloom * (1 + 0.025 * Math.sin(time * 2 + fl.seed));
+            if (radius < 1.5) return;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(fl.seed * 0.35 + Math.sin(time * 0.8 + fl.seed) * 0.05);
+
+            const shade = Math.min(1, Math.max(0.55, (p.z + 0.9) / 1.6));
+            ctx.globalAlpha = 0.72 + 0.28 * shade;
+
+            if (fl.kind === 'rose') {
+                const [dark, mid, light] = fl.pal;
+                ctx.fillStyle = dark;
+                for (let i = 0; i < 6; i++) {
+                    const a = (i / 6) * Math.PI * 2;
+                    ctx.beginPath();
+                    ctx.ellipse(Math.cos(a) * radius * 0.36, Math.sin(a) * radius * 0.36, radius * 0.58, radius * 0.46, a, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.fillStyle = mid;
+                for (let i = 0; i < 5; i++) {
+                    const a = (i / 5) * Math.PI * 2 + 0.4;
+                    ctx.beginPath();
+                    ctx.ellipse(Math.cos(a) * radius * 0.22, Math.sin(a) * radius * 0.22, radius * 0.42, radius * 0.34, a, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.fillStyle = light;
+                ctx.beginPath();
+                ctx.arc(0, 0, radius * 0.26, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = dark;
+                ctx.lineWidth = Math.max(1, radius * 0.06);
+                ctx.beginPath();
+                ctx.arc(0, 0, radius * 0.14, 0.2, Math.PI * 1.6);
+                ctx.stroke();
+            } else if (fl.kind === 'sunflower') {
+                const [p1, p2, center] = fl.pal;
+                for (let i = 0; i < 16; i++) {
+                    const a = (i / 16) * Math.PI * 2;
+                    ctx.save();
+                    ctx.rotate(a);
+                    ctx.fillStyle = i % 2 === 0 ? p1 : p2;
+                    ctx.beginPath();
+                    ctx.ellipse(radius * 0.62, 0, radius * 0.42, radius * 0.15, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                ctx.fillStyle = center;
+                ctx.beginPath();
+                ctx.arc(0, 0, radius * 0.42, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = 'rgba(217,119,6,0.45)';
+                ctx.beginPath();
+                ctx.arc(-radius * 0.08, -radius * 0.08, radius * 0.22, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (fl.kind === 'lily') {
+                const [p1, p2, center] = fl.pal;
+                for (let i = 0; i < 6; i++) {
+                    const a = (i / 6) * Math.PI * 2;
+                    ctx.save();
+                    ctx.rotate(a);
+                    ctx.fillStyle = i % 2 === 0 ? p1 : p2;
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.quadraticCurveTo(radius * 0.55, -radius * 0.28, radius * 1.05, 0);
+                    ctx.quadraticCurveTo(radius * 0.55, radius * 0.28, 0, 0);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                ctx.fillStyle = center;
+                ctx.beginPath();
+                ctx.arc(0, 0, radius * 0.18, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (fl.kind === 'sakura') {
+                const [p1, p2, center] = fl.pal;
+                for (let i = 0; i < 5; i++) {
+                    const a = (i / 5) * Math.PI * 2;
+                    ctx.save();
+                    ctx.rotate(a);
+                    ctx.fillStyle = p2;
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.quadraticCurveTo(radius * 0.45, -radius * 0.42, radius * 0.92, -radius * 0.08);
+                    ctx.lineTo(radius * 0.72, 0);
+                    ctx.lineTo(radius * 0.92, radius * 0.08);
+                    ctx.quadraticCurveTo(radius * 0.45, radius * 0.42, 0, 0);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                ctx.fillStyle = center;
+                ctx.beginPath();
+                ctx.arc(0, 0, radius * 0.18, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (fl.kind === 'daisy') {
+                const [p1, p2, center] = fl.pal;
+                for (let i = 0; i < 12; i++) {
+                    const a = (i / 12) * Math.PI * 2;
+                    ctx.save();
+                    ctx.rotate(a);
+                    ctx.fillStyle = i % 2 === 0 ? p1 : p2;
+                    ctx.beginPath();
+                    ctx.ellipse(radius * 0.6, 0, radius * 0.42, radius * 0.16, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                ctx.fillStyle = center;
+                ctx.beginPath();
+                ctx.arc(0, 0, radius * 0.28, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (fl.kind === 'tulip') {
+                const [c1, c2] = fl.pal;
+                ctx.fillStyle = c1;
+                ctx.beginPath();
+                ctx.moveTo(0, radius * 0.65);
+                ctx.bezierCurveTo(-radius * 0.75, radius * 0.55, -radius * 0.85, -radius * 0.35, -radius * 0.45, -radius * 0.75);
+                ctx.lineTo(-radius * 0.18, -radius * 0.35);
+                ctx.lineTo(0, -radius * 0.82);
+                ctx.lineTo(radius * 0.18, -radius * 0.35);
+                ctx.lineTo(radius * 0.45, -radius * 0.75);
+                ctx.bezierCurveTo(radius * 0.85, -radius * 0.35, radius * 0.75, radius * 0.55, 0, radius * 0.65);
+                ctx.fill();
+                ctx.fillStyle = c2;
+                ctx.beginPath();
+                ctx.ellipse(0, radius * 0.05, radius * 0.32, radius * 0.48, 0, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (fl.kind === 'hydrangea') {
+                const [c1, c2, c3] = fl.pal;
+                for (let i = 0; i < 9; i++) {
+                    const a = (i / 9) * Math.PI * 2 + fl.seed;
+                    const rr = radius * (i % 2 === 0 ? 0.52 : 0.24);
+                    ctx.fillStyle = i % 3 === 0 ? c1 : (i % 3 === 1 ? c2 : c3);
+                    ctx.beginPath();
+                    ctx.arc(Math.cos(a) * rr, Math.sin(a) * rr, radius * 0.28, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            ctx.restore();
+        }
+
+        function drawWrappingAndRibbon(ca, sa, ct, st, cx, cy, scale, time) {
+            const items = [];
+            const twoPi = Math.PI * 2;
+
+            // Helper: project a 3D point
+            function P(x, y, z) {
+                return project({ x, y, z }, ca, sa, ct, st, cx, cy, scale);
+            }
+
+            // Helper: compute lighting shade for a surface normal
+            function shadeNormal(nx, ny, nz) {
+                const rn = rotate3D(nx, ny, nz, ca, sa, ct, st);
+                const dot = rn.x * -0.45 + rn.y * 0.55 + rn.z * 0.70;
+                return Math.min(1, Math.max(0.22, 0.52 + dot * 0.48));
+            }
+
+            // Helper: blend RGB
+            function mixColor(c1, c2, t) {
+                const r = Math.round(c1[0] + (c2[0] - c1[0]) * t);
+                const g = Math.round(c1[1] + (c2[1] - c1[1]) * t);
+                const b = Math.round(c1[2] + (c2[2] - c1[2]) * t);
+                return `rgb(${r},${g},${b})`;
+            }
+
+            // 1. Solid 360-degree outer cone wrapper (pink & lavender panels + cream cuff)
+            const coneSegs = 40;
+            const coneRings = 10;
+            const yBot = -0.44;
+            const yTop = 0.28;
+            const rBot = 0.11;
+            const rTop = 0.50;
+
+            function conePoint(u, t) {
+                const phi = u * twoPi;
+                const ruffle = 1 + 0.045 * (0.25 + 0.75 * t) * Math.sin(7 * phi + 1.1 * t);
+                const cuffFlare = t > 0.82 ? 1 + 0.14 * ((t - 0.82) / 0.18) : 1;
+                const r = (rBot + (rTop - rBot) * t) * ruffle * cuffFlare;
+                const y = yBot + (yTop - yBot) * t + 0.032 * Math.sin(5 * phi + 0.3) * Math.pow(t, 2.5);
+                return { x: r * Math.cos(phi), y, z: r * Math.sin(phi), phi };
+            }
+
+            for (let i = 0; i < coneRings; i++) {
+                const t0 = i / coneRings;
+                const t1 = (i + 1) / coneRings;
+                const isCuff = t0 >= 0.8;
+
+                for (let j = 0; j < coneSegs; j++) {
+                    const u0 = j / coneSegs;
+                    const u1 = (j + 1) / coneSegs;
+                    const p00 = conePoint(u0, t0);
+                    const p10 = conePoint(u1, t0);
+                    const p11 = conePoint(u1, t1);
+                    const p01 = conePoint(u0, t1);
+
+                    const midPhi = (u0 + u1) * 0.5 * twoPi;
+                    const nx = Math.cos(midPhi);
+                    const nz = Math.sin(midPhi);
+                    const ny = -0.35;
+                    const shade = shadeNormal(nx, ny, nz);
+
+                    const dPanel = ((midPhi - (0.8 + 1.9 * ((t0 + t1) * 0.5)) + Math.PI) % twoPi + twoPi) % twoPi - Math.PI;
+                    let darkC, lightC;
+                    if (isCuff) {
+                        darkC = [214, 195, 180];
+                        lightC = [255, 250, 240];
+                    } else if (Math.abs(dPanel) < 0.72) {
+                        darkC = [147, 112, 185];
+                        lightC = [233, 213, 255];
+                    } else {
+                        darkC = [190, 92, 134];
+                        lightC = [252, 215, 232];
+                    }
+
+                    const q00 = P(p00.x, p00.y, p00.z);
+                    const q10 = P(p10.x, p10.y, p10.z);
+                    const q11 = P(p11.x, p11.y, p11.z);
+                    const q01 = P(p01.x, p01.y, p01.z);
+                    const zAvg = (q00.z + q10.z + q11.z + q01.z) * 0.25;
+
+                    const color = mixColor(darkC, lightC, shade);
+                    const showHeart = !isCuff && Math.abs(dPanel) >= 0.8 && (i % 2 === 1) && (j % 4 === 1);
+
+                    items.push({
+                        z: zAvg,
+                        draw() {
+                            ctx.fillStyle = color;
+                            ctx.strokeStyle = color;
+                            ctx.lineWidth = 0.8;
+                            ctx.beginPath();
+                            ctx.moveTo(q00.x, q00.y);
+                            ctx.lineTo(q10.x, q10.y);
+                            ctx.lineTo(q11.x, q11.y);
+                            ctx.lineTo(q01.x, q01.y);
+                            ctx.closePath();
+                            ctx.fill();
+                            ctx.stroke();
+
+                            if (showHeart && shade > 0.38) {
+                                const hx = (q00.x + q10.x + q11.x + q01.x) * 0.25;
+                                const hy = (q00.y + q10.y + q11.y + q01.y) * 0.25;
+                                drawHeartShape(hx, hy, Math.max(5, scale * 0.032), '#be185d', 0.42);
+                            }
+                        }
+                    });
+                }
+            }
+
+            // 2. Ruffled inner tissue paper collar (white + lavender layers)
+            const collarLayers = [
+                { ya: 0.22, yb: 0.44, ra: 0.38, rb: 0.62, amp: 0.055, phase: 0.2, dark: [215, 200, 215], light: [255, 250, 255] },
+                { ya: 0.23, yb: 0.49, ra: 0.35, rb: 0.56, amp: 0.06, phase: 1.8, dark: [168, 138, 205], light: [243, 232, 255] },
+            ];
+            for (const cl of collarLayers) {
+                const segs = 36;
+                for (let j = 0; j < segs; j++) {
+                    const u0 = j / segs;
+                    const u1 = (j + 1) / segs;
+                    const p0 = u0 * twoPi;
+                    const p1 = u1 * twoPi;
+
+                    const r0b = cl.rb * (1 + 0.07 * Math.sin(9 * p0 + cl.phase));
+                    const r1b = cl.rb * (1 + 0.07 * Math.sin(9 * p1 + cl.phase));
+                    const y0b = cl.yb + cl.amp * Math.sin(7 * p0 + cl.phase);
+                    const y1b = cl.yb + cl.amp * Math.sin(7 * p1 + cl.phase);
+
+                    const q00 = P(cl.ra * Math.cos(p0), cl.ya, cl.ra * Math.sin(p0));
+                    const q10 = P(cl.ra * Math.cos(p1), cl.ya, cl.ra * Math.sin(p1));
+                    const q11 = P(r1b * Math.cos(p1), y1b, r1b * Math.sin(p1));
+                    const q01 = P(r0b * Math.cos(p0), y0b, r0b * Math.sin(p0));
+
+                    const midPhi = (p0 + p1) * 0.5;
+                    const shade = shadeNormal(Math.cos(midPhi), 0.2, Math.sin(midPhi));
+                    const color = mixColor(cl.dark, cl.light, shade);
+                    const zAvg = (q00.z + q10.z + q11.z + q01.z) * 0.25 - 0.02;
+
+                    items.push({
+                        z: zAvg,
+                        draw() {
+                            ctx.fillStyle = color;
+                            ctx.strokeStyle = color;
+                            ctx.lineWidth = 0.7;
+                            ctx.beginPath();
+                            ctx.moveTo(q00.x, q00.y);
+                            ctx.lineTo(q10.x, q10.y);
+                            ctx.lineTo(q11.x, q11.y);
+                            ctx.lineTo(q01.x, q01.y);
+                            ctx.closePath();
+                            ctx.fill();
+                            ctx.stroke();
+                        }
+                    });
+                }
+            }
+
+            // 3. Red satin ribbon band wrapping 360° around the cone waist
+            const bandSegs = 36;
+            const yBandBot = -0.18;
+            const yBandTop = -0.10;
+            const tBandBot = (yBandBot - yBot) / (yTop - yBot);
+            const tBandTop = (yBandTop - yBot) / (yTop - yBot);
+            const rBandBot = rBot + (rTop - rBot) * tBandBot + 0.022;
+            const rBandTop = rBot + (rTop - rBot) * tBandTop + 0.022;
+
+            for (let j = 0; j < bandSegs; j++) {
+                const u0 = j / bandSegs;
+                const u1 = (j + 1) / bandSegs;
+                const p0 = u0 * twoPi;
+                const p1 = u1 * twoPi;
+                const q00 = P(rBandBot * Math.cos(p0), yBandBot, rBandBot * Math.sin(p0));
+                const q10 = P(rBandBot * Math.cos(p1), yBandBot, rBandBot * Math.sin(p1));
+                const q11 = P(rBandTop * Math.cos(p1), yBandTop, rBandTop * Math.sin(p1));
+                const q01 = P(rBandTop * Math.cos(p0), yBandTop, rBandTop * Math.sin(p0));
+
+                const midPhi = (p0 + p1) * 0.5;
+                const shade = shadeNormal(Math.cos(midPhi), 0, Math.sin(midPhi));
+                const color = mixColor([136, 19, 55], [251, 113, 133], shade);
+                const zAvg = (q00.z + q10.z + q11.z + q01.z) * 0.25 + 0.03;
+
+                items.push({
+                    z: zAvg,
+                    draw() {
+                        ctx.fillStyle = color;
+                        ctx.strokeStyle = color;
+                        ctx.lineWidth = 0.7;
+                        ctx.beginPath();
+                        ctx.moveTo(q00.x, q00.y);
+                        ctx.lineTo(q10.x, q10.y);
+                        ctx.lineTo(q11.x, q11.y);
+                        ctx.lineTo(q01.x, q01.y);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+                    }
+                });
+            }
+
+            // 4. Twine around the bundled stems at bottom opening
+            const twineSegs = 24;
+            const yTwine = -0.52;
+            const rTwine = 0.085;
+            for (let j = 0; j < twineSegs; j++) {
+                const p0 = (j / twineSegs) * twoPi;
+                const p1 = ((j + 1) / twineSegs) * twoPi;
+                const q0 = P(rTwine * Math.cos(p0), yTwine, rTwine * Math.sin(p0));
+                const q1 = P(rTwine * Math.cos(p1), yTwine, rTwine * Math.sin(p1));
+                items.push({
+                    z: (q0.z + q1.z) * 0.5 + 0.02,
+                    draw() {
+                        ctx.strokeStyle = '#d97706';
+                        ctx.lineWidth = Math.max(2.5, scale * 0.018);
+                        ctx.beginPath();
+                        ctx.moveTo(q0.x, q0.y);
+                        ctx.lineTo(q1.x, q1.y);
+                        ctx.stroke();
+                    }
+                });
+            }
+
+            // 5. 3D Bow, flowing tails & hanging heart tag attached to front of ribbon
+            const bowBase = P(0, -0.14, rBandTop + 0.025);
+            items.push({
+                z: bowBase.z + 0.08,
+                draw() {
+                    const bx = bowBase.x;
+                    const by = bowBase.y;
+                    const rw = Math.max(22, 0.16 * scale * bowBase.f);
+                    const rh = Math.max(12, 0.08 * scale * bowBase.f);
+                    const sway = Math.sin(time * 2.2) * 7;
+
+                    // Tails
+                    ctx.fillStyle = '#e11d48';
+                    ctx.beginPath();
+                    ctx.moveTo(bx - 5, by + 3);
+                    ctx.quadraticCurveTo(bx - 22 + sway, by + 32, bx - 34 + sway * 1.2, by + 62);
+                    ctx.lineTo(bx - 20 + sway, by + 56);
+                    ctx.quadraticCurveTo(bx - 12 + sway * 0.5, by + 28, bx - 2, by + 3);
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.moveTo(bx + 5, by + 3);
+                    ctx.quadraticCurveTo(bx + 22 + sway, by + 32, bx + 34 + sway * 1.2, by + 62);
+                    ctx.lineTo(bx + 20 + sway, by + 56);
+                    ctx.quadraticCurveTo(bx + 12 + sway * 0.5, by + 28, bx + 2, by + 3);
+                    ctx.fill();
+
+                    // Bow loops
+                    ctx.fillStyle = '#f43f5e';
+                    ctx.beginPath();
+                    ctx.ellipse(bx - rw * 0.6, by - 2, rw * 0.6, rh * 0.78, -0.35, 0, twoPi);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.ellipse(bx + rw * 0.6, by - 2, rw * 0.6, rh * 0.78, 0.35, 0, twoPi);
+                    ctx.fill();
+
+                    // Knot
+                    ctx.fillStyle = '#be123c';
+                    ctx.beginPath();
+                    ctx.roundRect(bx - 9, by - 8, 18, 16, 6);
+                    ctx.fill();
+
+                    // Hanging heart tag
+                    const tagSwing = Math.sin(time * 1.8) * 0.14;
+                    ctx.save();
+                    ctx.translate(bx, by + 6);
+                    ctx.rotate(tagSwing);
+                    ctx.strokeStyle = '#fde68a';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(0, 22);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#fffbeb';
+                    ctx.strokeStyle = '#f59e0b';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.roundRect(-13, 22, 26, 32, 6);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    drawHeartShape(0, 38, 11, '#e11d48', 0.95);
+                    ctx.restore();
+                }
+            });
+
+            // Sort all wrapper polygons by depth (back-to-front)
+            items.sort((a, b) => a.z - b.z);
+            return items;
+        }
+
+        /* =========================================================
+         * 5. MAIN ANIMATION LOOP
+         * ========================================================= */
+        let elapsed = 0;
+        let lastTs = performance.now();
+
+        function animate(now) {
+            const dt = Math.min(0.05, (now - lastTs) / 1000);
+            lastTs = now;
+            elapsed += dt;
+
+            if (!paused) {
+                angle += dt * spinSpeed * speedMultiplier * spinDir;
+            }
+            updateTypewriter(dt);
+
+            ctx.clearRect(0, 0, viewW, viewH);
+
+            // Twinkling stars
+            for (const s of stars) {
+                const a = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(elapsed * s.speed + s.phase));
+                ctx.fillStyle = `rgba(255, 241, 247, ${a.toFixed(3)})`;
+                ctx.beginPath();
+                ctx.arc(s.x * viewW, s.y * viewH, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Bouquet center & responsive scale
+            const cx = viewW * 0.5;
+            const cy = viewH < 680 ? viewH * 0.39 : viewH * 0.42;
+            const scale = Math.min(viewW * 0.46, viewH * 0.34, 245);
+
+            const tilt = TILT + 0.03 * Math.sin(elapsed * 0.6);
+            const ca = Math.cos(angle);
+            const sa = Math.sin(angle);
+            const ct = Math.cos(tilt);
+            const st = Math.sin(tilt);
+
+            // Draw stems neatly bundled inside the bottom opening of the cone
+            ctx.strokeStyle = '#3f6212';
+            ctx.lineWidth = Math.max(2.5, scale * 0.02);
+            ctx.lineCap = 'round';
+            for (const stItem of stems) {
+                const pTop = project(stItem.top, ca, sa, ct, st, cx, cy, scale);
+                const pBot = project(stItem.bottom, ca, sa, ct, st, cx, cy, scale);
+                ctx.beginPath();
+                ctx.moveTo(pTop.x, pTop.y);
+                ctx.lineTo(pBot.x, pBot.y);
+                ctx.stroke();
+            }
+
+            // Build depth-sorted wrapper layers (cone, cream cuff, tissue collar, ribbon, twine, bow)
+            const wrapperItems = drawWrappingAndRibbon(ca, sa, ct, st, cx, cy, scale, elapsed);
+
+            // Combine flowers, leaves, and wrapper polygons into one painter's-algorithm render queue
+            const renderQueue = [];
+
+            for (const lf of leaves) {
+                const pBase = project(lf.base, ca, sa, ct, st, cx, cy, scale);
+                const pTip = project(lf.tip, ca, sa, ct, st, cx, cy, scale);
+                const zAvg = (pBase.z + pTip.z) * 0.5;
+                renderQueue.push({
+                    z: zAvg,
+                    draw() {
+                        const ang2 = Math.atan2(pTip.y - pBase.y, pTip.x - pBase.x);
+                        const len = Math.hypot(pTip.x - pBase.x, pTip.y - pBase.y);
+                        ctx.save();
+                        ctx.translate((pBase.x + pTip.x) / 2, (pBase.y + pTip.y) / 2);
+                        ctx.rotate(ang2);
+                        ctx.fillStyle = pTip.z > 0 ? '#6ee7b7' : '#34d399';
+                        ctx.globalAlpha = 0.78;
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, len * 0.48, Math.max(5, scale * 0.055), 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                });
+            }
+
+            for (const fl of flowers) {
+                const p = project(fl.pos, ca, sa, ct, st, cx, cy, scale);
+                renderQueue.push({
+                    z: p.z,
+                    draw() {
+                        const tBloom = (elapsed - fl.delay * 0.65) / 1.1;
+                        const bloom = easeOutCubic(tBloom);
+                        if (bloom > 0.01) drawFlower(fl, p, scale, bloom, elapsed);
+                    }
+                });
+            }
+
+            for (const wi of wrapperItems) {
+                renderQueue.push(wi);
+            }
+
+            renderQueue.sort((a, b) => a.z - b.z);
+            for (const item of renderQueue) {
+                item.draw();
+            }
+
+            // Falling petals
+            for (let i = 0; i < petals.length; i++) {
+                const pt = petals[i];
+                pt.y += pt.vy * dt;
+                pt.x += (pt.vx + Math.sin(elapsed * 1.6 + pt.phase) * 0.015) * dt;
+                pt.rot += pt.vrot * dt;
+                if (pt.y > 1.06) petals[i] = createPetal(false);
+
+                ctx.save();
+                ctx.translate(pt.x * viewW, pt.y * viewH);
+                ctx.rotate(pt.rot);
+                ctx.fillStyle = pt.color;
+                ctx.globalAlpha = 0.78;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, pt.size, pt.size * 0.55, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // Floating hearts
+            for (const h of hearts) {
+                h.y -= h.speed * dt;
+                if (h.y < -0.08) h.y = 1.06;
+                const hx = h.x * viewW + Math.sin(elapsed * 1.5 + h.phase) * h.sway;
+                const hy = h.y * viewH;
+                drawHeartShape(hx, hy, h.size, h.color, 0.58);
+            }
+
+            // Confetti / heart burst particles
+            for (let i = bursts.length - 1; i >= 0; i--) {
+                const b = bursts[i];
+                b.x += b.vx * dt;
+                b.y += b.vy * dt;
+                b.vy += 320 * dt;
+                b.life -= b.decay * dt;
+                if (b.life <= 0) {
+                    bursts.splice(i, 1);
+                    continue;
+                }
+                if (b.isHeart) {
+                    drawHeartShape(b.x, b.y, b.size, b.color, b.life);
+                } else {
+                    ctx.save();
+                    ctx.globalAlpha = b.life;
+                    ctx.fillStyle = b.color;
+                    ctx.fillRect(b.x, b.y, b.size * 0.65, b.size * 0.45);
+                    ctx.restore();
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        /* =========================================================
+         * 6. CONTROLS & INTERACTIONS
+         * ========================================================= */
+        ctrlPause.addEventListener('click', () => {
+            paused = !paused;
+            ctrlPauseIcon.textContent = paused ? '▶' : '⏸';
+            ctrlPauseLabel.textContent = paused ? 'Play' : 'Pause';
+        });
+
+        ctrlReverse.addEventListener('click', () => {
+            spinDir *= -1;
+        });
+
+        ctrlSlower.addEventListener('click', () => {
+            speedMultiplier = Math.max(0.25, +(speedMultiplier - 0.25).toFixed(2));
+            ctrlSpeed.textContent = `${speedMultiplier.toFixed(1)}x`;
+        });
+
+        ctrlFaster.addEventListener('click', () => {
+            speedMultiplier = Math.min(3.0, +(speedMultiplier + 0.25).toFixed(2));
+            ctrlSpeed.textContent = `${speedMultiplier.toFixed(1)}x`;
+        });
+
+        ctrlNext.addEventListener('click', () => {
+            startMessage(msgIndex + 1);
+        });
+
+        ctrlReplay.addEventListener('click', () => {
+            elapsed = 0;
+        });
+
+        // Playful "Masih Ngambek" dodge
+        function dodgeNoButton() {
+            noAttempts++;
+            playfulHint.textContent = playfulHints[Math.min(noAttempts - 1, playfulHints.length - 1)];
+            const maxX = viewW < 640 ? 75 : 130;
+            const maxY = viewW < 640 ? 35 : 28;
+            const rx = Math.floor((Math.random() - 0.5) * maxX * 2);
+            const ry = Math.floor((Math.random() - 0.5) * maxY * 2);
+            btnNo.style.transform = `translate(${rx}px, ${ry}px)`;
+            const scaleYes = Math.min(1 + noAttempts * 0.1, 1.45);
+            btnYes.style.transform = `scale(${scaleYes})`;
+        }
+
+        btnNo.addEventListener('mouseenter', dodgeNoButton);
+        btnNo.addEventListener('click', (e) => {
+            e.preventDefault();
+            dodgeNoButton();
+        });
+
+        // "Maafin ♥" click
+        btnYes.addEventListener('click', () => {
+            const rect = btnYes.getBoundingClientRect();
+            triggerHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            triggerHeartBurst(viewW * 0.5, viewH * 0.42);
+            actionArea.classList.add('hidden');
+            successArea.classList.remove('hidden');
+        });
+
+        // Edit Modal
+        function openEditor() {
+            inputTo.value = toName;
+            inputFrom.value = fromName;
+            inputMsg.value = messages[0];
+            editorModal.classList.remove('hidden');
+        }
+
+        function closeEditor() {
+            editorModal.classList.add('hidden');
+        }
+
+        btnOpenEditor.addEventListener('click', openEditor);
+        btnCloseEditor.addEventListener('click', closeEditor);
+        btnCancelEditor.addEventListener('click', closeEditor);
+
+        btnSaveEditor.addEventListener('click', () => {
+            if (inputTo.value.trim()) {
+                toName = inputTo.value.trim();
+                displayTo.textContent = `Untuk ${toName} ♥`;
+            }
+            if (inputFrom.value.trim()) {
+                fromName = inputFrom.value.trim();
+                displayFrom.textContent = `— ${fromName}`;
+            }
+            if (inputMsg.value.trim()) {
+                messages[0] = inputMsg.value.trim();
+                startMessage(0);
+            }
+            closeEditor();
+        });
+
+        /* =========================================================
+         * 7. INIT
+         * ========================================================= */
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        buildBouquet();
+        startMessage(0);
+        requestAnimationFrame(animate);
+    </script>
 </body>
 </html>
