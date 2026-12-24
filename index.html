@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Untuk Ryanti ♥ — Dari Rangga</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -30,8 +30,10 @@
             margin: 0;
             padding: 0;
             width: 100%;
-            min-height: 100vh;
+            min-height: 100dvh;
             overflow-x: hidden;
+            overscroll-behavior: none;
+            -webkit-overflow-scrolling: touch;
             background: radial-gradient(circle at 50% 25%, #2b1a2e 0%, #170f1d 48%, #0b0811 100%);
             color: #fdf2f8;
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -93,6 +95,23 @@
         canvas {
             display: block;
             touch-action: none;
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100dvh;
+        }
+
+        /* Hide less-important controls on very narrow screens */
+        @media (max-width: 400px) {
+            #ctrl-reverse, #ctrl-replay { display: none; }
+        }
+
+        /* Safe-area helpers */
+        .safe-top {
+            padding-top: calc(1.25rem + env(safe-area-inset-top));
+        }
+        .safe-bottom {
+            padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
         }
     </style>
 </head>
@@ -102,7 +121,8 @@
     <canvas id="bouquet-canvas" class="fixed inset-0 w-full h-full z-0"></canvas>
 
     <!-- Top Right Edit Button -->
-    <div class="fixed top-4 right-4 z-30 flex items-center gap-2">
+    <div class="fixed top-4 right-4 z-30 flex items-center gap-2"
+         style="top: calc(1rem + env(safe-area-inset-top)); right: calc(1rem + env(safe-area-inset-right));">
         <button id="btn-open-editor" title="Edit nama & pesan"
             class="p-2.5 rounded-full glass-panel text-pink-200 hover:text-white hover:border-pink-300/60 transition-all active:scale-95">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -113,7 +133,7 @@
     </div>
 
     <!-- Top Glowing Recipient Header -->
-    <header class="relative z-10 w-full pt-5 sm:pt-7 px-4 text-center pointer-events-none">
+    <header class="relative z-10 w-full pt-5 sm:pt-7 px-4 text-center pointer-events-none safe-top">
         <p class="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-pink-200/75 mb-1">
             A Bouquet Made For You
         </p>
@@ -123,10 +143,10 @@
     </header>
 
     <!-- Middle Spacer (keeps bouquet center stage) -->
-    <div class="flex-1 min-h-[260px] sm:min-h-[340px] pointer-events-none"></div>
+    <div class="flex-1 min-h-[160px] sm:min-h-[300px] pointer-events-none"></div>
 
     <!-- Bottom Interactive Overlay: Message, Buttons & Controls -->
-    <footer class="relative z-20 w-full max-w-2xl mx-auto px-4 pb-5 sm:pb-7 space-y-3">
+    <footer class="relative z-20 w-full max-w-2xl mx-auto px-4 pb-5 sm:pb-7 space-y-3 safe-bottom">
         <!-- Typewriter Message Card -->
         <div class="glass-panel rounded-3xl px-5 py-4 sm:px-7 sm:py-5 text-center">
             <div class="min-h-[54px] sm:min-h-[60px] flex items-center justify-center">
@@ -167,33 +187,33 @@
         </div>
 
         <!-- Bottom Control Bar -->
-        <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+        <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs">
             <button id="ctrl-pause"
-                class="glass-panel px-3.5 py-2 rounded-full text-pink-100 hover:border-pink-300/60 transition active:scale-95 inline-flex items-center gap-1.5">
+                class="glass-panel px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-pink-100 hover:border-pink-300/60 transition active:scale-95 inline-flex items-center gap-1.5">
                 <span id="ctrl-pause-icon">⏸</span>
                 <span id="ctrl-pause-label">Pause</span>
             </button>
             <button id="ctrl-reverse"
-                class="glass-panel px-3.5 py-2 rounded-full text-pink-100 hover:border-pink-300/60 transition active:scale-95">
+                class="glass-panel px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-pink-100 hover:border-pink-300/60 transition active:scale-95">
                 ⇄ Balik Arah
             </button>
             <button id="ctrl-slower"
-                class="glass-panel px-3 py-2 rounded-full text-pink-100 hover:border-pink-300/60 transition active:scale-95"
+                class="glass-panel px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full text-pink-100 hover:border-pink-300/60 transition active:scale-95"
                 title="Perlambat">
                 −
             </button>
             <span id="ctrl-speed" class="text-pink-200/80 px-1.5 tabular-nums">1.0x</span>
             <button id="ctrl-faster"
-                class="glass-panel px-3 py-2 rounded-full text-pink-100 hover:border-pink-300/60 transition active:scale-95"
+                class="glass-panel px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full text-pink-100 hover:border-pink-300/60 transition active:scale-95"
                 title="Percepat">
                 +
             </button>
             <button id="ctrl-next"
-                class="glass-panel px-3.5 py-2 rounded-full text-pink-100 hover:border-pink-300/60 transition active:scale-95">
+                class="glass-panel px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-pink-100 hover:border-pink-300/60 transition active:scale-95">
                 Pesan Berikutnya →
             </button>
             <button id="ctrl-replay"
-                class="glass-panel px-3.5 py-2 rounded-full text-pink-100 hover:border-pink-300/60 transition active:scale-95"
+                class="glass-panel px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-pink-100 hover:border-pink-300/60 transition active:scale-95"
                 title="Ulangi animasi mekar">
                 ↻ Ulang Mekar
             </button>
@@ -536,10 +556,13 @@
 
         function resizeCanvas() {
             dpr = Math.min(window.devicePixelRatio || 1, 2);
-            viewW = window.innerWidth;
-            viewH = window.innerHeight;
+            const vv = window.visualViewport;
+            viewW = vv ? vv.width : window.innerWidth;
+            viewH = vv ? vv.height : window.innerHeight;
             canvas.width = Math.floor(viewW * dpr);
             canvas.height = Math.floor(viewH * dpr);
+            canvas.style.width = viewW + 'px';
+            canvas.style.height = viewH + 'px';
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
 
@@ -1028,8 +1051,13 @@
 
             // Bouquet center & responsive scale
             const cx = viewW * 0.5;
-            const cy = viewH < 680 ? viewH * 0.39 : viewH * 0.42;
-            const scale = Math.min(viewW * 0.46, viewH * 0.34, 245);
+            const isMobile = viewW < 640;
+            const cy = isMobile
+                ? viewH * 0.30
+                : (viewH < 680 ? viewH * 0.36 : viewH * 0.42);
+            const scale = isMobile
+                ? Math.min(viewW * 0.52, viewH * 0.28, 210)
+                : Math.min(viewW * 0.46, viewH * 0.34, 245);
 
             const tilt = TILT + 0.03 * Math.sin(elapsed * 0.6);
             const ca = Math.cos(angle);
@@ -1187,16 +1215,21 @@
         function dodgeNoButton() {
             noAttempts++;
             playfulHint.textContent = playfulHints[Math.min(noAttempts - 1, playfulHints.length - 1)];
-            const maxX = viewW < 640 ? 75 : 130;
-            const maxY = viewW < 640 ? 35 : 28;
+            const isMobile = viewW < 640;
+            const maxX = isMobile ? 45 : 130;
+            const maxY = isMobile ? 22 : 28;
             const rx = Math.floor((Math.random() - 0.5) * maxX * 2);
             const ry = Math.floor((Math.random() - 0.5) * maxY * 2);
             btnNo.style.transform = `translate(${rx}px, ${ry}px)`;
-            const scaleYes = Math.min(1 + noAttempts * 0.1, 1.45);
+            const scaleYes = Math.min(1 + noAttempts * 0.1, isMobile ? 1.25 : 1.45);
             btnYes.style.transform = `scale(${scaleYes})`;
         }
 
         btnNo.addEventListener('mouseenter', dodgeNoButton);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            dodgeNoButton();
+        }, { passive: false });
         btnNo.addEventListener('click', (e) => {
             e.preventDefault();
             dodgeNoButton();
@@ -1247,6 +1280,10 @@
          * 7. INIT
          * ========================================================= */
         window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 100));
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', resizeCanvas);
+        }
         resizeCanvas();
         buildBouquet();
         startMessage(0);
